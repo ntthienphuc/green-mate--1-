@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Mate - Storm Resilience for Community Solar</title>
+    <meta name="description" content="Green Mate is an AI-powered storm resilience UI for community solar: pre-storm preparation, battery-backup guidance, and post-storm damage triage.">
+    <meta name="theme-color" content="#14532d">
+    <meta name="robots" content="index,follow">
+    <meta name="author" content="Green Mate">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Green Mate - Storm Resilience for Community Solar">
+    <meta property="og:description" content="AI guidance for securing solar systems, saving battery power, and triaging repairs fast.">
+    <meta property="og:image" content="/og-cover.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:alt" content="Green Mate UI preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Green Mate - Storm Resilience for Community Solar">
+    <meta name="twitter:description" content="AI guidance for securing solar systems, saving battery power, and triaging repairs fast.">
+    <meta name="twitter:image" content="/og-cover.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌱 Green Mate</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#prepare" class="nav-link">Before Storm</a></li>
+                <li><a href="#backup" class="nav-link">During Storm</a></li>
+                <li><a href="#recovery" class="nav-link">After Storm</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div>
+                    <div class="hero-kicker">AI Storm Resilience Layer</div>
+                    <h1>Protecting Community Solar <span class="highlight">Before, During, and After Storms</span></h1>
+                    <p class="hero-subtitle">AI guidance for securing solar systems, saving battery power, and triaging repairs fast.</p>
+                    <div class="hero-badges">
+                        <span>Weather + local risk</span>
+                        <span>AI triage</span>
+                        <span>Real-time response</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('prepare')">View Storm Workflow</button>
+                        <button class="btn btn-secondary" onclick="scrollToMission()">See How It Works</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-orb"></div>
+                    <div class="ai-hero-panel">
+                        <div class="ai-panel-top">
+                            <span class="ai-panel-label">Green Mate AI</span>
+                            <span class="ai-panel-status">Live advisory</span>
+                        </div>
+                        <div class="ai-panel-body">
+                            <div class="signal-line strong">
+                                <span>Storm risk score</span>
+                                <strong>87 / 100</strong>
+                            </div>
+                            <div class="signal-line">
+                                <span>Battery backup recommendation</span>
+                                <strong>Essential loads only</strong>
+                            </div>
+                            <div class="signal-line">
+                                <span>Repair dispatch priority</span>
+                                <strong>4 vulnerable homes first</strong>
+                            </div>
+                        </div>
+                        <div class="floating-cards">
+                            <div class="card-mini">🛠️ Step-by-step solar safety</div>
+                            <div class="card-mini">🔋 Battery-backup mode</div>
+                            <div class="card-mini">🗺️ Live repair prioritization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-overview" id="mission">
+            <div class="container">
+                <div class="landing-section-head">
+                    <div class="section-eyebrow">Three-Phase Workflow</div>
+                    <h2>One clear flow from preparation to repair</h2>
+                    <p>Simple blocks. Fast scanning. Each phase answers a different household need.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('prepare')">
+                        <div class="feature-icon">🌀</div>
+                        <h3>Before Storm</h3>
+                        <p>Local risk analysis with clear prep steps for panels, batteries, shutdown, and backup power.</p>
+                        <div class="feature-stats">
+                            <span>📍 Local risk scoring</span>
+                            <span>✅ Action checklist</span>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('backup')">
+                        <div class="feature-icon">🔋</div>
+                        <h3>During Storm</h3>
+                        <p>Battery-backup mode protects essential loads and surfaces nearby charging and shelter points.</p>
+                        <div class="feature-stats">
+                            <span>⚡ Load saving mode</span>
+                            <span>🏠 Nearby support points</span>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('recovery')">
+                        <div class="feature-icon">📸</div>
+                        <h3>After Storm</h3>
+                        <p>Upload damage evidence and let AI rank severity, dispatch order, and repair priority.</p>
+                        <div class="feature-stats">
+                            <span>🤖 AI damage triage</span>
+                            <span>🧭 Live repair map</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-spotlight-section">
+            <div class="container">
+                <div class="ai-spotlight">
+                    <div class="ai-spotlight-copy">
+                        <div class="section-eyebrow">Breakthrough Block</div>
+                        <h2>The AI Command Center Behind the Response</h2>
+                        <p>One operational layer for risk, protection steps, backup guidance, and repair priority.</p>
+                        <div class="ai-spotlight-tags">
+                            <span>Household-specific instructions</span>
+                            <span>Damage severity scoring</span>
+                            <span>Vulnerability-first repair routing</span>
+                        </div>
+                    </div>
+                    <div class="ai-spotlight-board">
+                        <div class="ai-board-card">
+                            <span class="board-label">Input Layer</span>
+                            <h4>Weather, location, field images</h4>
+                            <p>Incoming data is translated into practical household actions instead of raw dashboards.</p>
+                        </div>
+                        <div class="ai-board-arrow">→</div>
+                        <div class="ai-board-card featured">
+                            <span class="board-label">AI Core</span>
+                            <h4>Triage + guidance engine</h4>
+                            <p>AI highlights what to secure now, what to disconnect safely, and who needs help first after impact.</p>
+                        </div>
+                        <div class="ai-board-arrow">→</div>
+                        <div class="ai-board-card">
+                            <span class="board-label">Response Layer</span>
+                            <h4>Community action map</h4>
+                            <p>Families, youth teams, NGOs, and authorities operate from one clear priority list.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <div class="container">
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <div class="section-eyebrow">Why It Matters</div>
+                        <h2>From Energy Access to Climate Resilience</h2>
+                        <p>For vulnerable communities, rooftop solar is not just infrastructure. In a storm, it becomes part of a household survival system.</p>
+                        <p>Green Mate turns that system into one continuous response workflow:</p>
+                        <ul>
+                            <li>🧰 <strong>Before storm:</strong> clear preparation instructions for panels, batteries, wiring, and shutdown steps</li>
+                            <li>🔌 <strong>During storm:</strong> battery conservation for essential loads and access to nearby support locations</li>
+                            <li>🛠️ <strong>After storm:</strong> AI-assisted damage triage and repair prioritization for vulnerable households</li>
+                            <li>🤝 <strong>Community coordination:</strong> a shared operational picture for youth volunteers and response partners</li>
+                        </ul>
+                        <blockquote>
+                            "The goal is not only to keep power systems running, but to help people make safer decisions under pressure."
+                        </blockquote>
+                    </div>
+                    <div class="mission-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" data-value="72">72h</div>
+                            <div class="stat-label">Preparation Window</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-value="3">3</div>
+                            <div class="stat-label">Storm Response Modes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-value="24">24h</div>
+                            <div class="stat-label">Triage Cycle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="prepare" class="page">
+        <div class="page-header prepare-header">
+            <div class="page-header-kicker">Phase 01</div>
+            <h1>🌀 Before Storm</h1>
+            <p>Secure systems early with one AI-led preparation flow.</p>
+            <div class="page-header-tags">
+                <span>Risk Scoring</span>
+                <span>Shutdown Guidance</span>
+                <span>72h Timeline</span>
+            </div>
+        </div>
+
+        <section class="tab-spotlight prepare-spotlight">
+            <div class="container">
+                <div class="tab-spotlight-shell">
+                    <div class="tab-spotlight-copy">
+                        <div class="section-eyebrow">Preparation Engine</div>
+                        <h2>One clear AI briefing before the storm arrives</h2>
+                        <p>Local conditions become one simple plan: secure, elevate, isolate, and prepare backup.</p>
+                        <div class="tab-spotlight-tags">
+                            <span>Panel fastening</span>
+                            <span>Battery elevation</span>
+                            <span>Charge-controller isolation</span>
+                        </div>
+                    </div>
+                    <div class="tab-spotlight-board">
+                        <div class="spotlight-stat">
+                            <strong>87%</strong>
+                            <span>readiness confidence after AI checklist completion</span>
+                        </div>
+                        <div class="spotlight-flow">
+                            <div class="flow-node">Weather signal</div>
+                            <div class="flow-node">Local exposure</div>
+                            <div class="flow-node active">AI preparation plan</div>
+                            <div class="flow-node">Household action</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card priority-tasks ai-guided-card wide-card">
+                <h3>Local Readiness Guidance</h3>
+                <div class="form-group">
+                    <label class="form-label" for="communitySelect">Community profile</label>
+                    <select id="communitySelect" class="form-control"></select>
+                </div>
+                <div class="context-note" id="communitySummary"></div>
+                <div id="readinessTasks"></div>
+            </div>
+
+            <div class="dashboard-card system-status elevated-card">
+                <h3>Storm Risk Snapshot</h3>
+                <div class="status-grid" id="stormStatus"></div>
+            </div>
+
+            <div class="dashboard-card maintenance-calendar">
+                <h3>72-Hour Action Timeline</h3>
+                <div class="resource-list" id="stormTimeline"></div>
+            </div>
+
+            <div class="dashboard-card training-resources">
+                <h3>Safety Resources</h3>
+                <div class="resource-list" id="safetyResources"></div>
+            </div>
+
+            <div class="dashboard-card ai-guided-card">
+                <h3>Preparedness Checklist</h3>
+                <div class="recommendation-list" id="preparednessChecklist"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="backup" class="page">
+        <div class="page-header backup-header">
+            <div class="page-header-kicker">Phase 02</div>
+            <h1>🔋 During Storm</h1>
+            <p>Conserve battery power and keep support points visible.</p>
+            <div class="page-header-tags">
+                <span>Load Shedding</span>
+                <span>Support Points</span>
+                <span>Backup Reserve</span>
+            </div>
+        </div>
+
+        <section class="tab-spotlight backup-spotlight">
+            <div class="container">
+                <div class="tab-spotlight-shell">
+                    <div class="tab-spotlight-copy">
+                        <div class="section-eyebrow">Storm Survival Mode</div>
+                        <h2>Battery-backup mode turns energy into a survival plan</h2>
+                        <p>At impact, the interface narrows decisions to essential loads, charging access, and safe community support.</p>
+                        <div class="tab-spotlight-tags">
+                            <span>Lights first</span>
+                            <span>Phones + radio</span>
+                            <span>Shared charging points</span>
+                        </div>
+                    </div>
+                    <div class="power-stack-card">
+                        <div class="power-stack-header">
+                            <span>Reserve allocation</span>
+                            <strong>4 essential layers</strong>
+                        </div>
+                        <div class="power-stack-bars">
+                            <div class="power-bar critical"><span>Lighting</span><strong>30%</strong></div>
+                            <div class="power-bar stable"><span>Phones</span><strong>25%</strong></div>
+                            <div class="power-bar stable"><span>Radio</span><strong>15%</strong></div>
+                            <div class="power-bar reserve"><span>Emergency reserve</span><strong>30%</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="finance-grid">
+            <div class="finance-card investment-matching backup-command-card wide-card">
+                <h3>Battery-Backup Mode</h3>
+                <div class="matching-demo">
+                    <div id="backupModeSummary"></div>
+                    <button id="toggleBackupMode" class="btn btn-primary">Activate Backup Mode</button>
+                </div>
+            </div>
+
+            <div class="finance-card funding-board elevated-card">
+                <h3>Essential Load Plan</h3>
+                <div id="essentialLoads"></div>
+            </div>
+
+            <div class="finance-card startups-directory support-map-card">
+                <h3>Nearest Support Points</h3>
+                <div id="supportLocations"></div>
+            </div>
+
+            <div class="finance-card success-stories ai-guided-card">
+                <h3>Backup Energy Alternatives</h3>
+                <div class="story-list" id="backupPlans"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="recovery" class="page">
+        <div class="page-header recovery-header">
+            <div class="page-header-kicker">Phase 03</div>
+            <h1>📸 After Storm</h1>
+            <p>Turn field evidence into triage, dispatch, and repair order.</p>
+            <div class="page-header-tags">
+                <span>Visual Triage</span>
+                <span>Repair Queue</span>
+                <span>Response Map</span>
+            </div>
+        </div>
+
+        <section class="tab-spotlight recovery-spotlight">
+            <div class="container">
+                <div class="tab-spotlight-shell">
+                    <div class="tab-spotlight-copy">
+                        <div class="section-eyebrow">AI Response Studio</div>
+                        <h2>Damage reports become a live repair command layer</h2>
+                        <p>Field photos become severity, guidance, and dispatch order in one live queue.</p>
+                        <div class="tab-spotlight-tags">
+                            <span>Photo evidence</span>
+                            <span>Severity classification</span>
+                            <span>Vulnerability-first dispatch</span>
+                        </div>
+                    </div>
+                    <div class="response-radar-card">
+                        <div class="radar-ring ring-one"></div>
+                        <div class="radar-ring ring-two"></div>
+                        <div class="radar-ring ring-three"></div>
+                        <div class="radar-center">
+                            <strong>AI</strong>
+                            <span>triage live</span>
+                        </div>
+                        <div class="radar-blip blip-a"></div>
+                        <div class="radar-blip blip-b"></div>
+                        <div class="radar-blip blip-c"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="insights-grid">
+            <div class="insight-card community-profile elevated-card">
+                <h3>Recovery Pulse</h3>
+                <div class="profile-stats" id="recoveryStats"></div>
+                <div class="development-progress">
+                    <h4 id="triageCompletionLabel">Triage completion</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="triageCompletionBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-card upload-command-card">
+                <h3>Damage Upload</h3>
+                <div class="upload-stack">
+                    <div class="form-group">
+                        <label class="form-label" for="damageCommunitySelect">Community</label>
+                        <select id="damageCommunitySelect" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="assetTypeSelect">Asset type</label>
+                        <select id="assetTypeSelect" class="form-control">
+                            <option value="panel">Solar panel</option>
+                            <option value="battery">Battery storage</option>
+                            <option value="wiring">Wiring / controller</option>
+                            <option value="roof">Roof structure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="vulnerabilitySelect">Household vulnerability</label>
+                        <select id="vulnerabilitySelect" class="form-control">
+                            <option value="high">High vulnerability</option>
+                            <option value="medium">Medium vulnerability</option>
+                            <option value="low">Lower vulnerability</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="damagePhoto">Photo or evidence file</label>
+                        <input id="damagePhoto" class="form-control" type="file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="damageNotes">Short field note</label>
+                        <textarea id="damageNotes" class="form-control" rows="4" placeholder="Example: exposed wiring, loose panel frame, water near battery rack"></textarea>
+                    </div>
+                    <button id="analyzeDamageBtn" class="btn btn-primary">Analyze Damage</button>
+                </div>
+            </div>
+
+            <div class="insight-card ai-recommendations ai-focus-card wide-card">
+                <h3>AI Damage Assessment</h3>
+                <div id="damageAssessment" class="recommendation-list"></div>
+            </div>
+
+            <div class="insight-card gap-analysis support-map-card">
+                <h3>Live Repair Queue</h3>
+                <div id="repairMap" class="gap-comparison"></div>
+            </div>
+
+            <div class="insight-card energy-potential">
+                <h3>Damage Severity Mix</h3>
+                <canvas id="damageMixChart" width="400" height="300"></canvas>
+            </div>
+
+            <div class="insight-card progress-tracking">
+                <h3>Response Throughput</h3>
+                <canvas id="repairTrendChart" width="400" height="300"></canvas>
+            </div>
+
+            <div class="insight-card ai-recommendations">
+                <h3>Response Recommendations</h3>
+                <div class="recommendation-list" id="recoveryRecommendations"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
